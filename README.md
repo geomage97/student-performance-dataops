@@ -1,6 +1,6 @@
 # Student Performance Prediction — DataOps Platform
 
-A complete **DataOps/MLOps pipeline** for predicting student academic performance, built as a diploma thesis project for the University of Piraeus MSc program.
+A complete **DataOps/MLOps pipeline** for predicting student academic performance.
 
 **Thesis:** *"DataOps Systems Development with integration of machine learning techniques in Python"*
 
