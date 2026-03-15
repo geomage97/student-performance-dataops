@@ -1,0 +1,21 @@
+data:
+  raw_path: data/raw/student-mat.csv
+  processed_dir: data/processed
+  validated_dir: data/validated
+  expectations_dir: data/expectations
+  target_column: G3
+  pass_threshold: 10
+  test_size: 0.2
+  random_seed: 42
+
+mlflow:
+  tracking_uri: mlruns
+  experiment_name: student-performance
+
+serving:
+  host: 127.0.0.1
+  port: 8000
+
+monitoring:
+  drift_threshold: 0.3
+  reports_dir: data/monitoring_reports

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build: .
+    command: python pipelines/full_pipeline.py
+    volumes:
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
+
+  api:
+    build: .
+    command: uvicorn src.serving.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
+    depends_on:
+      - pipeline
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
+    depends_on:
+      - pipeline
+
+  mlflow:
+    build: .
+    command: mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri mlruns
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
