@@ -2,7 +2,7 @@
 
 A complete **DataOps/MLOps pipeline** for predicting student academic performance.
 
-**Thesis:** *"DataOps Systems Development with integration of machine learning techniques in Python"*
+ *"DataOps Systems Development with integration of machine learning techniques in Python"*
 
 ## Overview
 
@@ -132,6 +132,4 @@ Based on *The DataOps Cookbook* (2nd Edition) by Christopher Bergh:
 - **7 Steps of DataOps** — Tests, version control, branching, multiple environments, data tests, parameterization, automation
 - **4-Stage Maturity Model** — Reactive (notebooks) → Managed (pipelines) → Proactive (monitoring) → Optimized (CI/CD)
 
-## License
 
-This project is part of a diploma thesis at the University of Piraeus.
